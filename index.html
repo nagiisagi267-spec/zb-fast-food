@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZB Fast Foods — Fast. Fresh. Delivered.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#5B2A8E',
+            'brand-dark': '#3D1A60',
+            'brand-light': '#7B44AE',
+            accent: '#FFC72C',
+            'accent-dark': '#E5A800',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',system-ui,sans-serif;background:#f8f8f8}
+    .hide-sb::-webkit-scrollbar{display:none}
+    .hide-sb{-ms-overflow-style:none;scrollbar-width:none}
+    .nav-blur{backdrop-filter:blur(16px);background:rgba(255,255,255,0.97)}
+    .hero-ov{background:linear-gradient(135deg,rgba(26,10,46,0.93),rgba(61,26,96,0.85) 50%,rgba(91,42,142,0.78))}
+    .promo-bg{background:linear-gradient(135deg,#3D1A60 0%,#5B2A8E 50%,#7B44AE 100%)}
+    .bottom-bar{backdrop-filter:blur(20px);background:rgba(255,255,255,0.98)}
+    .modal-bg{overflow:hidden}
+  </style>
+</head>
+<body class="bg-gray-50 pb-20 md:pb-0">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center relative overflow-hidden">
+          <svg class="w-6 h-6 text-white absolute" viewBox="0 0 24 24" fill="currentColor"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+        </div>
+        <div>
+          <span class="text-lg font-extrabold text-brand block leading-tight">ZB Fast Foods</span>
+          <span class="text-[10px] text-gray-400 font-medium">Fast. Fresh. Delivered.</span>
+        </div>
+      </div>
+      <!-- Right side -->
+      <div class="flex items-center gap-2">
+        <!-- Location -->
+        <button onclick="openLocation()" class="hidden md:flex items-center gap-1.5 bg-gray-100 rounded-full px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200">
+          <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span id="navAddress">Set Address</span>
+          <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <!-- Phone -->
+        <a href="https://wa.me/923001234567" target="_blank" class="hidden md:flex items-center gap-1.5 bg-gray-100 rounded-full px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200">
+          <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <!-- Search -->
+        <button onclick="openSearch()" class="p-2.5 rounded-full hover:bg-gray-100">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <!-- Cart -->
+        <button onclick="openCart()" class="p-2.5 rounded-full hover:bg-gray-100 relative">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+          <span id="cartCount" class="absolute -top-0.5 -right-0.5 bg-accent text-brand text-[9px] font-extrabold w-5 h-5 rounded-full items-center justify-center hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="sec-hero" class="relative min-h-[70vh] md:min-h-[85vh] flex items-center overflow-hidden mt-16">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&q=80" class="absolute inset-0 w-full h-full object-cover" alt="" />
+    <div class="absolute inset-0 hero-ov"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 w-full py-16">
+      <div class="max-w-xl">
+        <h1 class="text-5xl md:text-7xl font-black text-white leading-tight mb-4">Fast.<span class="text-accent"> Fresh.</span><br/>Delivered.</h1>
+        <p class="text-lg text-white/70 mb-8">Delicious meals. Lightning fast. Right at your doorstep.</p>
+        <div class="flex flex-wrap gap-3 mb-6">
+          <button onclick="goTo('sec-menu')" class="bg-accent hover:bg-accent-dark text-brand font-bold px-8 py-3.5 rounded-full flex items-center gap-2">ORDER NOW <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></button>
+          <button onclick="goTo('sec-menu')" class="border-2 border-white/30 text-white font-semibold px-6 py-3.5 rounded-full hover:bg-white/10">View Menu</button>
+          <a href="https://wa.me/923001234567" target="_blank" class="border-2 border-white/30 text-white font-semibold px-6 py-3.5 rounded-full hover:bg-white/10 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Us
+          </a>
+        </div>
+        <div class="flex items-center gap-4 text-sm text-white/70">
+          <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg> 25 min delivery</span>
+          <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> 4.9 Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section class="py-6 md:py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 mb-4">What are you craving?</h2>
+      <div id="catBar" class="flex gap-3 overflow-x-auto hide-sb pb-2"></div>
+    </div>
+  </section>
+
+  <!-- ============ DEALS ============ -->
+  <section id="sec-deals" class="py-4 md:py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl md:text-2xl font-extrabold text-gray-900">Today's Deals & Offers</h2>
+        <span class="bg-red-100 text-red-600 text-xs font-bold px-3 py-1 rounded-full">HOT</span>
+      </div>
+      <div id="dealsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section id="sec-menu" class="py-4 md:py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl md:text-2xl font-extrabold text-gray-900">Our Menu</h2>
+        <span id="menuCount" class="text-sm text-gray-500"></span>
+      </div>
+      <div id="menuBox" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ============ FLASH OFFER ============ -->
+  <section class="py-4 md:py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="promo-bg rounded-3xl overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-15" alt="" />
+        <div class="relative z-10 p-6 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <span class="text-white/80 text-xs font-bold uppercase tracking-widest">Limited Time</span>
+            <h2 class="text-3xl md:text-5xl font-black text-white my-2">Flat <span class="text-accent">40% OFF</span></h2>
+            <p class="text-white/60 text-sm mb-3">On your first order!</p>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="bg-white/10 rounded-xl px-4 py-2"><span id="timer" class="text-accent font-extrabold text-lg tracking-widest">02:45:30</span></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="bg-white/10 rounded-xl px-4 py-2 font-mono font-bold text-white text-sm tracking-wider">FAST40</div>
+              <button onclick="copyCode()" class="bg-white/20 hover:bg-white/30 text-white rounded-xl px-4 py-2 text-sm font-semibold">Copy</button>
+            </div>
+          </div>
+          <button onclick="goTo('sec-menu')" class="bg-accent hover:bg-accent-dark text-brand font-bold px-8 py-4 rounded-full flex items-center gap-2 whitespace-nowrap">ORDER NOW <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST ============ -->
+  <section class="py-6 md:py-10">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center"><svg class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+          <div><h4 class="font-bold text-gray-900 text-sm">Loved by Thousands</h4><p class="text-xs text-gray-500">Verified by real customers</p></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span class="font-extrabold text-gray-900">4.9</span>
+          <span class="text-sm text-gray-500">12,500+ reviews</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-brand/20 border-2 border-white flex items-center justify-center text-xs font-bold text-brand">A</div>
+          <div class="w-9 h-9 rounded-full bg-accent/30 border-2 border-white flex items-center justify-center text-xs font-bold text-brand">S</div>
+          <div class="w-9 h-9 rounded-full bg-green-100 border-2 border-white flex items-center justify-center text-xs font-bold text-green-600">M</div>
+          <div class="w-9 h-9 rounded-full bg-pink-100 border-2 border-white flex items-center justify-center text-xs font-bold text-pink-600">R</div>
+          <div class="w-9 h-9 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-gray-500">+5k</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-brand-dark text-white py-10 pb-24 md:pb-10">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center"><svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>
+            <span class="text-lg font-extrabold">ZB Fast Foods</span>
+          </div>
+          <p class="text-white/50 text-sm mb-3">Fast. Fresh. Delivered. Your favorite meals, delivered in minutes.</p>
+          <a href="https://wa.me/923001234567" target="_blank" class="flex items-center gap-2 text-accent text-sm font-semibold"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp Us</a>
+        </div>
+        <div>
+          <h5 class="font-bold mb-3 text-sm">Quick Links</h5>
+          <ul class="space-y-2 text-sm text-white/60">
+            <li onclick="goTo('sec-menu')" class="cursor-pointer hover:text-white">Our Menu</li>
+            <li onclick="goTo('sec-deals')" class="cursor-pointer hover:text-white">Deals & Offers</li>
+            <li class="cursor-pointer hover:text-white">About Us</li>
+            <li class="cursor-pointer hover:text-white">Contact</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-3 text-sm">Delivery Info</h5>
+          <ul class="space-y-2 text-sm text-white/60">
+            <li>Free delivery on Rs. 500+</li>
+            <li>Delivery time: 20-30 min</li>
+            <li>Open: 11AM - 12AM</li>
+            <li class="cursor-pointer hover:text-white" onclick="openLocation()">Set your address</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold mb-3 text-sm">Follow Us</h5>
+          <div class="flex gap-2">
+            <a href="https://www.facebook.com/p/ZB-Fast-Foods-100064071283832/" target="_blank" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://wa.me/923001234567" target="_blank" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 text-center">
+        <p class="text-white/40 text-sm">&copy; 2026 ZB Fast Foods. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ BOTTOM NAV (Mobile) ============ -->
+  <nav class="bottom-bar fixed bottom-0 left-0 right-0 z-50 border-t border-gray-100 md:hidden">
+    <div class="flex items-center justify-around h-16 px-2">
+      <button onclick="goTo('sec-hero')" class="flex flex-col items-center gap-0.5 text-brand">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span class="text-[10px] font-semibold">Home</span>
+      </button>
+      <button onclick="goTo('sec-menu')" class="flex flex-col items-center gap-0.5 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <span class="text-[10px] font-semibold">Menu</span>
+      </button>
+      <button onclick="openCart()" class="w-14 h-14 bg-brand rounded-full flex items-center justify-center -mt-6 shadow-lg relative">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+        <span id="cartCountMobile" class="absolute -top-1 -right-1 bg-accent text-brand text-[9px] font-extrabold w-5 h-5 rounded-full items-center justify-center hidden">0</span>
+      </button>
+      <button onclick="goTo('sec-deals')" class="flex flex-col items-center gap-0.5 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+        <span class="text-[10px] font-semibold">Deals</span>
+      </button>
+      <a href="https://wa.me/923001234567" target="_blank" class="flex flex-col items-center gap-0.5 text-gray-400">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="text-[10px] font-semibold">WhatsApp</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============ SEARCH MODAL ============ -->
+  <div id="searchModal" class="fixed inset-0 z-[200] hidden">
+    <div class="absolute inset-0 bg-black/60" onclick="closeSearch()"></div>
+    <div class="relative z-10 max-w-lg mx-4 mt-20">
+      <div class="bg-white rounded-2xl shadow-2xl">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-100">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Search burgers, pizza, wraps..." class="flex-1 text-sm outline-none" oninput="doSearch(this.value)" autofocus />
+          <button onclick="closeSearch()" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+        </div>
+        <div id="searchRes" class="max-h-[350px] overflow-y-auto p-3"><p class="text-sm text-gray-400 text-center py-6">Type to search...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ITEM DETAIL MODAL ============ -->
+  <div id="itemModal" class="fixed inset-0 z-[200] hidden">
+    <div class="absolute inset-0 bg-black/60" onclick="closeItem()"></div>
+    <div class="relative z-10 max-w-lg mx-4 mt-10 mb-10">
+      <div id="itemContent" class="bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ============ CART MODAL ============ -->
+  <div id="cartModal" class="fixed inset-0 z-[200] hidden">
+    <div class="absolute inset-0 bg-black/60" onclick="closeCart()"></div>
+    <div class="relative z-10 max-w-lg mx-4 mt-10 mb-10">
+      <div id="cartContent" class="bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ============ LOCATION MODAL ============ -->
+  <div id="locModal" class="fixed inset-0 z-[200] hidden">
+    <div class="absolute inset-0 bg-black/60" onclick="closeLocation()"></div>
+    <div class="relative z-10 max-w-lg mx-4 mt-20">
+      <div class="bg-white rounded-2xl shadow-2xl p-6">
+        <h3 class="font-extrabold text-lg text-gray-900 mb-4">Set Delivery Address</h3>
+        <input id="locInput" type="text" placeholder="Enter your full address..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand mb-4" />
+        <div class="flex gap-3">
+          <button onclick="saveLocation()" class="flex-1 bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded-full">Save Address</button>
+          <button onclick="closeLocation()" class="px-5 py-3 text-gray-500 font-semibold hover:bg-gray-100 rounded-full">Cancel</button>
+        </div>
+        <div class="mt-4 pt-4 border-t border-gray-100">
+          <p class="text-xs text-gray-400 mb-2">Popular areas:</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="pickLoc('Gulshan-e-Iqbal, Karachi')" class="text-xs bg-gray-100 px-3 py-1.5 rounded-full hover:bg-brand hover:text-white">Gulshan-e-Iqbal</button>
+            <button onclick="pickLoc('DHA, Karachi')" class="text-xs bg-gray-100 px-3 py-1.5 rounded-full hover:bg-brand hover:text-white">DHA</button>
+            <button onclick="pickLoc('Clifton, Karachi')" class="text-xs bg-gray-100 px-3 py-1.5 rounded-full hover:bg-brand hover:text-white">Clifton</button>
+            <button onclick="pickLoc('North Nazimabad, Karachi')" class="text-xs bg-gray-100 px-3 py-1.5 rounded-full hover:bg-brand hover:text-white">North Nazimabad</button>
+            <button onclick="pickLoc('Saddar, Karachi')" class="text-xs bg-gray-100 px-3 py-1.5 rounded-full hover:bg-brand hover:text-white">Saddar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    var MENU = [
+      {id:1, n:'Smash Burger', c:'burgers', p:450, d:'Juicy smashed beef patty with cheese, pickles & special sauce.', i:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80'},
+      {id:2, n:'Zinger Burger', c:'burgers', p:480, d:'Crispy fried chicken fillet with lettuce, mayo in a soft bun.', i:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&q=80'},
+      {id:3, n:'Double Cheese', c:'burgers', p:520, d:'Two beef patties with double cheese, lettuce & tomato.', i:'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80'},
+      {id:4, n:'BBQ Burger', c:'burgers', p:500, d:'Grilled beef with smoky BBQ sauce, onion rings & cheddar.', i:'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&q=80'},
+      {id:5, n:'Veggie Burger', c:'burgers', p:380, d:'Plant-based patty with fresh veggies & garlic mayo.', i:'https://images.unsplash.com/photo-1520072959219-c595e3b5b540?w=400&q=80'},
+
+      {id:10, n:'Pepperoni Pizza', c:'pizza', p:650, d:'Classic pepperoni with mozzarella on crispy crust.', i:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80'},
+      {id:11, n:'BBQ Chicken Pizza', c:'pizza', p:700, d:'Grilled chicken, BBQ sauce, onions, olives & mozzarella.', i:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80'},
+      {id:12, n:'Veggie Supreme', c:'pizza', p:600, d:'Bell peppers, mushrooms, olives, tomatoes & cheese.', i:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80'},
+      {id:13, n:'Meat Lovers', c:'pizza', p:750, d:'Pepperoni, sausage, ham, bacon & extra cheese.', i:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80'},
+      {id:14, n:'Margherita', c:'pizza', p:550, d:'Fresh tomatoes, mozzarella, basil & olive oil.', i:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80'},
+      {id:15, n:'Tandoori Pizza', c:'pizza', p:720, d:'Tandoori chicken, onions, capsicum, mint sauce & cheese.', i:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80'},
+      {id:16, n:'Fajita Pizza', c:'pizza', p:680, d:'Spicy fajita chicken, jalapenos, onions & cheddar.', i:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80'},
+      {id:17, n:'Seafood Pizza', c:'pizza', p:800, d:'Shrimp, squid, crab sticks with garlic butter & cheese.', i:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80'},
+      {id:18, n:'Paneer Tikka Pizza', c:'pizza', p:620, d:'Paneer tikka, onions, capsicum, mint chutney & mozzarella.', i:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80'},
+
+      {id:20, n:'Chicken Wrap', c:'wraps', p:380, d:'Grilled chicken, lettuce, tomatoes & ranch in tortilla.', i:'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&q=80'},
+      {id:21, n:'Falafel Wrap', c:'wraps', p:340, d:'Crispy falafel, hummus, pickles & tahini sauce.', i:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400&q=80'},
+      {id:22, n:'Beef Shawarma', c:'wraps', p:420, d:'Slow-roasted beef, garlic paste, pickles & flatbread.', i:'https://images.unsplash.com/photo-1561651823-34feb02250e4?w=400&q=80'},
+
+      {id:30, n:'Loaded Fries', c:'fries', p:320, d:'Crispy fries topped with cheese sauce, jalapenos & mayo.', i:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80'},
+      {id:31, n:'Curly Fries', c:'fries', p:280, d:'Seasoned curly fries with spicy peri-peri salt.', i:'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80'},
+      {id:32, n:'Garlic Fries', c:'fries', p:300, d:'Fries tossed in garlic butter with parsley & parmesan.', i:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80'},
+
+      {id:40, n:'Mango Shake', c:'drinks', p:200, d:'Fresh mango milkshake with cream topping.', i:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80'},
+      {id:41, n:'Cola', c:'drinks', p:120, d:'Chilled cola served with ice.', i:'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?w=400&q=80'},
+      {id:42, n:'Oreo Shake', c:'drinks', p:250, d:'Creamy Oreo milkshake with crushed cookies.', i:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80'},
+
+      {id:50, n:'Chocolate Cake', c:'desserts', p:350, d:'Rich dark chocolate layer cake with ganache.', i:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80'},
+      {id:51, n:'Cheesecake', c:'desserts', p:400, d:'New York style cheesecake with berry compote.', i:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80'},
+      {id:52, n:'Brownie', c:'desserts', p:280, d:'Warm chocolate brownie with vanilla ice cream.', i:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80'}
+    ];
+
+    var DEALS = [
+      {id:101, n:'Burger Bonanza', c:'combo', p:780, op:1200, sv:35, d:'2 Burgers + Fries + Drink.', i:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80'},
+      {id:102, n:'Pizza Party', c:'combo', p:960, op:1600, sv:40, d:'2 Medium Pizzas + 2 Drinks.', i:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80'},
+      {id:103, n:'Wrap Attack', c:'combo', p:770, op:1100, sv:30, d:'2 Wraps + Loaded Fries.', i:'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80'},
+      {id:104, n:'Sweet Treats', c:'combo', p:675, op:900, sv:25, d:'2 Desserts + 2 Milkshakes.', i:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80'}
+    ];
+
+    var CATS = [
+      {k:'all', l:'All', i:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=100&q=80'},
+      {k:'burgers', l:'Burgers', i:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&q=80'},
+      {k:'pizza', l:'Pizza', i:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=100&q=80'},
+      {k:'wraps', l:'Wraps', i:'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=100&q=80'},
+      {k:'fries', l:'Fries', i:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=100&q=80'},
+      {k:'drinks', l:'Drinks', i:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=100&q=80'},
+      {k:'desserts', l:'Desserts', i:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&q=80'}
+    ];
+
+    var cart = [];
+    var curCat = 'all';
+    var address = localStorage.getItem('zb_addr') || '';
+
+    function allItems(){ return MENU.concat(DEALS); }
+
+    // ---- Categories ----
+    function renderCats(){
+      document.getElementById('catBar').innerHTML = CATS.map(function(c){
+        var bg = c.k===curCat ? 'background:#5B2A8E;color:white;border-color:#5B2A8E' : '';
+        return '<button onclick="setCat(\''+c.k+'\')" style="'+bg+'" class="flex flex-col items-center gap-2 min-w-[80px] px-4 py-3 rounded-2xl bg-white border border-gray-100 shadow-sm cursor-pointer shrink-0"><img src="'+c.i+'" class="w-10 h-10 rounded-full object-cover" /><span class="text-xs font-semibold whitespace-nowrap">'+c.l+'</span></button>';
+      }).join('');
+    }
+    function setCat(k){ curCat=k; renderCats(); renderMenu(); }
+
+    // ---- Deals ----
+    function renderDeals(){
+      document.getElementById('dealsBox').innerHTML = DEALS.map(function(d){
+        return '<div onclick="openItem('+d.id+')" class="bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md"><div class="relative h-44 overflow-hidden bg-orange-100"><img src="'+d.i+'" class="w-full h-full object-cover" loading="lazy" /><div class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">SAVE '+d.sv+'%</div></div><div class="p-4"><h3 class="font-bold text-base text-gray-900">'+d.n+'</h3><p class="text-xs text-gray-500 mt-1">'+d.d+'</p><div class="flex items-center justify-between mt-3"><div><span class="text-gray-400 line-through text-sm">Rs. '+d.op.toLocaleString()+'</span><span class="text-brand font-extrabold text-xl ml-2">Rs. '+d.p.toLocaleString()+'</span></div><button onclick="event.stopPropagation();addItem('+d.id+')" class="w-10 h-10 bg-brand hover:bg-brand-dark rounded-full flex items-center justify-center text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></svg></button></div></div></div>';
+      }).join('');
+    }
+
+    // ---- Menu ----
+    function renderMenu(){
+      var items = curCat==='all' ? MENU : MENU.filter(function(i){return i.c===curCat});
+      document.getElementById('menuCount').textContent = items.length+' items';
+      document.getElementById('menuBox').innerHTML = items.map(function(item){
+        return '<div onclick="openItem('+item.id+')" class="bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer hover:shadow-md"><div class="relative h-36 md:h-44 overflow-hidden bg-gray-100"><img src="'+item.i+'" class="w-full h-full object-cover" loading="lazy" /></div><div class="p-3"><h3 class="font-bold text-sm text-gray-900">'+item.n+'</h3><p class="text-xs text-gray-400 mt-0.5 truncate">'+item.d+'</p><div class="flex items-center justify-between mt-2"><span class="text-brand font-extrabold">Rs. '+item.p.toLocaleString()+'</span><button onclick="event.stopPropagation();addItem('+item.id+')" class="w-8 h-8 bg-brand hover:bg-brand-dark rounded-full flex items-center justify-center text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></svg></button></div></div></div>';
+      }).join('');
+    }
+
+    // ---- Item Detail ----
+    function openItem(id){
+      var item = allItems().find(function(i){return i.id===id});
+      if(!item) return;
+      var inCart = cart.find(function(c){return c.id===id});
+      var qty = inCart ? inCart.qty : 0;
+      var saveHtml = '';
+      if(item.op){
+        saveHtml = '<div class="flex items-center gap-2 mb-1"><span class="text-gray-400 line-through text-sm">Rs. '+item.op.toLocaleString()+'</span><span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded-full">SAVE '+item.sv+'%</span></div>';
+      }
+      var cartBtn = qty > 0
+        ? '<div class="flex items-center gap-3 bg-gray-100 rounded-full px-2 py-1"><button onclick="changeQty('+id+',-1)" class="w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-brand font-bold text-lg">-</button><span class="font-bold text-lg w-6 text-center">'+qty+'</span><button onclick="changeQty('+id+',1)" class="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center font-bold text-lg">+</button></div>'
+        : '<button onclick="addItem('+id+')" class="flex-1 bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded-full flex items-center justify-center gap-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></svg>Add to Cart — Rs. '+item.p.toLocaleString()+'</button>';
+
+      document.getElementById('itemContent').innerHTML = '<div class="relative"><img src="'+item.i+'" class="w-full h-56 md:h-64 object-cover" /><button onclick="closeItem()" class="absolute top-3 right-3 w-8 h-8 bg-white/90 rounded-full flex items-center justify-center text-gray-600 text-xl shadow">&times;</button></div><div class="p-5"><h2 class="text-xl font-extrabold text-gray-900 mb-1">'+item.n+'</h2>'+saveHtml+'<div class="flex items-center gap-2 mb-3"><span class="text-brand font-extrabold text-2xl">Rs. '+item.p.toLocaleString()+'</span><span class="text-xs text-gray-400">incl. all taxes</span></div><p class="text-sm text-gray-600 mb-5 leading-relaxed">'+item.d+'</p><div class="bg-gray-50 rounded-xl p-4 mb-5"><h4 class="font-bold text-sm text-gray-900 mb-2">Order Summary</h4><div class="flex justify-between text-sm text-gray-600 mb-1"><span>Item Price</span><span>Rs. '+item.p.toLocaleString()+'</span></div><div class="flex justify-between text-sm text-gray-600 mb-1"><span>Delivery Fee</span><span class="text-green-600">FREE</span></div><div class="flex justify-between text-sm text-gray-600 mb-1"><span>Service Fee</span><span>Rs. 0</span></div><div class="border-t border-gray-200 mt-2 pt-2 flex justify-between font-bold text-gray-900"><span>Total</span><span class="text-brand">Rs. '+item.p.toLocaleString()+'</span></div></div><div class="flex items-center gap-3">'+cartBtn+'<button onclick="addItem('+id+');closeItem()" class="bg-accent hover:bg-accent-dark text-brand font-bold py-3 px-6 rounded-full">Buy Now</button></div></div>';
+      document.getElementById('itemModal').classList.remove('hidden');
+      document.body.classList.add('modal-bg');
+    }
+    function closeItem(){ document.getElementById('itemModal').classList.add('hidden'); document.body.classList.remove('modal-bg'); }
+
+    // ---- Cart ----
+    function addItem(id){
+      var item = allItems().find(function(i){return i.id===id});
+      if(!item) return;
+      var ex = cart.find(function(c){return c.id===id});
+      if(ex) ex.qty++; else cart.push({id:item.id,n:item.n,p:item.p,i:item.i,qty:1});
+      updateBadge(); toast(item.n+' added!');
+      renderMenu(); renderDeals();
+    }
+    function changeQty(id,d){
+      var item = cart.find(function(c){return c.id===id});
+      if(!item) return;
+      item.qty+=d;
+      if(item.qty<=0) cart=cart.filter(function(c){return c.id!==id});
+      updateBadge(); openItem(id); renderMenu(); renderDeals();
+    }
+    function removeItem(id){
+      cart=cart.filter(function(c){return c.id!==id});
+      updateBadge(); renderCartView();
+    }
+    function changeQtyCart(id,d){
+      var item = cart.find(function(c){return c.id===id});
+      if(!item) return;
+      item.qty+=d;
+      if(item.qty<=0) cart=cart.filter(function(c){return c.id!==id});
+      updateBadge(); renderCartView();
+    }
+    function updateBadge(){
+      var t=cart.reduce(function(s,i){return s+i.qty},0);
+      var b1=document.getElementById('cartCount');
+      var b2=document.getElementById('cartCountMobile');
+      b1.textContent=t; b2.textContent=t;
+      b1.classList.toggle('hidden',t===0);
+      b2.classList.toggle('hidden',t===0);
+    }
+    function getSub(){ return cart.reduce(function(s,i){return s+i.p*i.qty},0); }
+    function getDel(){ return getSub()>=500?0:100; }
+    function getTotal(){ return getSub()+getDel(); }
+
+    function openCart(){
+      renderCartView();
+      document.getElementById('cartModal').classList.remove('hidden');
+      document.body.classList.add('modal-bg');
+    }
+    function closeCart(){ document.getElementById('cartModal').classList.add('hidden'); document.body.classList.remove('modal-bg'); }
+
+    function renderCartView(){
+      var el=document.getElementById('cartContent');
+      if(cart.length===0){
+        el.innerHTML='<div class="p-6 text-center"><div class="text-5xl mb-4">🛒</div><h4 class="font-bold text-gray-900 mb-1">Your cart is empty</h4><p class="text-sm text-gray-500 mb-4">Add some delicious food!</p><button onclick="closeCart();goTo(\'sec-menu\')" class="bg-brand text-white font-bold px-6 py-2.5 rounded-full text-sm">Browse Menu</button></div>';
+        return;
+      }
+      var sub=getSub(),del=getDel(),total=getTotal();
+      var itemsHtml=cart.map(function(c){
+        return '<div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3"><img src="'+c.i+'" class="w-14 h-14 rounded-lg object-cover" /><div class="flex-1 min-w-0"><h4 class="font-bold text-sm text-gray-900 truncate">'+c.n+'</h4><p class="text-brand font-semibold text-sm">Rs. '+(c.p*c.qty).toLocaleString()+'</p></div><div class="flex items-center gap-2"><button onclick="changeQtyCart('+c.id+',-1)" class="w-7 h-7 rounded-full bg-white shadow flex items-center justify-center text-brand font-bold text-sm">-</button><span class="font-bold text-sm w-5 text-center">'+c.qty+'</span><button onclick="changeQtyCart('+c.id+',1)" class="w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm">+</button></div><button onclick="removeItem('+c.id+')" class="text-gray-400 hover:text-red-500 ml-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></div></div>';
+      }).join('');
+      var saved = del===0 ? '<div class="text-green-600 text-xs font-semibold">You saved Rs. 100 on delivery!</div>' : '';
+
+      var totalItems = cart.reduce(function(s,i){return s+i.qty},0);
+      el.innerHTML = ''
+        + '<div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 sticky top-0 bg-white z-10">'
+        + '<h3 class="font-extrabold text-lg text-gray-900">Your Cart</h3>'
+        + '<button onclick="closeCart()" class="text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>'
+        + '</div>'
+        + '<div class="p-5">'
+        + '<div class="space-y-3 mb-5">' + itemsHtml + '</div>'
+        + '<div class="bg-gray-50 rounded-xl p-4 mb-5">'
+        + '<h4 class="font-bold text-sm text-gray-900 mb-3">Bill Summary</h4>'
+        + '<div class="space-y-2 text-sm">'
+        + '<div class="flex justify-between text-gray-600"><span>Subtotal (' + totalItems + ' items)</span><span>Rs. ' + sub.toLocaleString() + '</span></div>'
+        + '<div class="flex justify-between text-gray-600"><span>Delivery Fee</span><span class="' + (del===0?'text-green-600 font-semibold':'') + '">' + (del===0?'FREE':'Rs. '+del) + '</span></div>'
+        + '<div class="flex justify-between text-gray-600"><span>Service Fee</span><span>Rs. 0</span></div>'
+        + saved
+        + '<div class="border-t border-gray-200 pt-2 flex justify-between font-extrabold text-gray-900 text-base"><span>Total</span><span class="text-brand">Rs. ' + total.toLocaleString() + '</span></div>'
+        + '</div></div>'
+        + '<div class="mb-3">'
+        + '<div class="flex items-center gap-2 text-sm text-gray-600 mb-2"><svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Delivering to:</span></div>'
+        + '<div class="bg-gray-50 rounded-lg px-3 py-2 text-sm ' + (address?'text-gray-900':'text-gray-400') + '">' + (address||'No address set') + '</div>'
+        + (address ? '' : '<button onclick="closeCart();openLocation()" class="text-brand text-xs font-semibold mt-1">Set address</button>')
+        + '</div>'
+        + '<button onclick="placeOrder()" class="w-full bg-accent hover:bg-accent-dark text-brand font-bold py-3.5 rounded-full flex items-center justify-center gap-2 text-base">'
+        + 'Place Order — Rs. ' + total.toLocaleString()
+        + ' <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>'
+        + '</button></div>';
+    }
+
+    function placeOrder(){
+      if(!address){ closeCart(); openLocation(); toast('Please set your delivery address first!'); return; }
+      var total=getTotal();
+      cart=[]; updateBadge(); closeCart();
+      toast('Order placed! Total: Rs. '+total.toLocaleString()+'. WhatsApp par confirm karein!');
+    }
+
+    // ---- Search ----
+    function openSearch(){ document.getElementById('searchModal').classList.remove('hidden'); document.getElementById('searchInput').value=''; document.getElementById('searchInput').focus(); document.body.classList.add('modal-bg'); }
+    function closeSearch(){ document.getElementById('searchModal').classList.add('hidden'); document.body.classList.remove('modal-bg'); }
+    function doSearch(q){
+      var el=document.getElementById('searchRes');
+      if(!q.trim()){ el.innerHTML='<p class="text-sm text-gray-400 text-center py-6">Type to search...</p>'; return; }
+      var res=allItems().filter(function(i){return i.n.toLowerCase().indexOf(q.toLowerCase())!==-1 || i.c.toLowerCase().indexOf(q.toLowerCase())!==-1});
+      if(!res.length){ el.innerHTML='<p class="text-sm text-gray-400 text-center py-6">No results found</p>'; return; }
+      el.innerHTML=res.map(function(i){
+        return '<div onclick="closeSearch();openItem('+i.id+')" class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer"><img src="'+i.i+'" class="w-12 h-12 rounded-lg object-cover" /><div class="flex-1 min-w-0"><h4 class="font-bold text-sm text-gray-900 truncate">'+i.n+'</h4><span class="text-brand font-semibold text-sm">Rs. '+i.p.toLocaleString()+'</span></div></div>';
+      }).join('');
+    }
+
+    // ---- Location ----
+    function openAddress(){
+      document.getElementById('navAddress').textContent = address || 'Set Address';
+    }
+    function openLocation(){
+      document.getElementById('locModal').classList.remove('hidden');
+      document.getElementById('locInput').value=address;
+      document.getElementById('locInput').focus();
+      document.body.classList.add('modal-bg');
+    }
+    function closeLocation(){ document.getElementById('locModal').classList.add('hidden'); document.body.classList.remove('modal-bg'); }
+    function saveLocation(){
+      address = document.getElementById('locInput').value.trim();
+      localStorage.setItem('zb_addr', address);
+      openAddress(); closeLocation(); toast('Address saved!');
+    }
+    function pickLoc(a){
+      document.getElementById('locInput').value=a;
+    }
+
+    // ---- Utils ----
+    function goTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+    function copyCode(){ navigator.clipboard.writeText('FAST40'); toast('Promo code copied!'); }
+    function toast(msg){
+      var t=document.createElement('div');
+      t.style.cssText='position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#5B2A8E;color:white;padding:10px 20px;border-radius:999px;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:300;font-size:14px;font-weight:600;font-family:Inter,sans-serif;white-space:nowrap;';
+      t.textContent=msg;
+      document.body.appendChild(t);
+      setTimeout(function(){t.remove()},2500);
+    }
+
+    // ---- Countdown ----
+    (function(){
+      var s=2*3600+45*60+30;
+      var el=document.getElementById('timer');
+      setInterval(function(){
+        if(s<=0)return; s--;
+        var h=String(Math.floor(s/3600)).padStart(2,'0');
+        var m=String(Math.floor((s%3600)/60)).padStart(2,'0');
+        var ss=String(s%60).padStart(2,'0');
+        el.textContent=h+':'+m+':'+ss;
+      },1000);
+    })();
+
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){closeSearch();closeItem();closeCart();closeLocation();}
+    });
+
+    // ---- INIT ----
+    openAddress();
+    renderCats();
+    renderDeals();
+    renderMenu();
+  </script>
+</body>
+</html>
